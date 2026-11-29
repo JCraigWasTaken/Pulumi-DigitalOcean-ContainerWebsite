@@ -17,6 +17,10 @@ if (process.env.SSH_KEY === undefined) {
   throw new Error("Please provide a SSH key");
 }
 
+if (process.env.GHCR_TOKEN === undefined) {
+  throw new Error("Please provide a GHCR token");
+}
+
 const variablePrefix =
   subdomainName === null ? `${domainName}` : `${domainName}-${subdomainName}`;
 
@@ -24,9 +28,16 @@ const provider = new digitalocean.Provider("provider", {
   token: process.env.DIGITALOCEAN_TOKEN,
 });
 
-const cloudInitData = `#cloud-config
+// The GitHub token is interpolated into the droplet's cloud-init user data. Wrapping
+// it with pulumi.secret() makes the whole userData input a secret output, so Pulumi
+// encrypts it in the stack state and hides it from `pulumi preview` / `pulumi up`
+// output. It is still readable on the droplet itself (its user data is written to
+// disk there), so the token should stay scoped to read:packages.
+const ghcrToken = pulumi.secret(process.env.GHCR_TOKEN);
+
+const cloudInitData = pulumi.interpolate`#cloud-config
 runcmd:
-  - echo "${process.env.GHCR_TOKEN}" | docker login ghcr.io -u ${process.env.GITHUB_USERNAME} --password-stdin
+  - echo "${ghcrToken}" | docker login ghcr.io -u ${process.env.GITHUB_USERNAME} --password-stdin
   - docker pull ${process.env.GHCR_PACKAGE}
   - docker run -d -p 80:8080 ${process.env.GHCR_PACKAGE}
 `;

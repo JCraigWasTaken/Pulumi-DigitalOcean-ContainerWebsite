@@ -24,7 +24,7 @@ Follow these steps to get your environment set up:
 
 1. Purchase a domain name from a domain registrar.
 2. Create a DigitalOcean token with read and write access.
-3. Create a GitHub classic personal access token with `read:package` access.
+3. Create a GitHub classic personal access token with `read:packages` access.
 4. Generate an SSH key:
    - Run `ssh-keygen` in a terminal.
    - Run `cat ~/.ssh/id_rsa.pub` to get your public SSH key.
