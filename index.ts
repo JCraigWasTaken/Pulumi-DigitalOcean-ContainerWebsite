@@ -21,6 +21,14 @@ if (process.env.GHCR_TOKEN === undefined) {
   throw new Error("Please provide a GHCR token");
 }
 
+if (process.env.GITHUB_USERNAME === undefined) {
+  throw new Error("Please provide a GitHub username");
+}
+
+if (process.env.GHCR_PACKAGE === undefined) {
+  throw new Error("Please provide a GHCR package name");
+}
+
 const variablePrefix =
   subdomainName === null ? `${domainName}` : `${domainName}-${subdomainName}`;
 
