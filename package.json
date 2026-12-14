@@ -2,7 +2,7 @@
     "name": "Pulumi-DigitalOcean-ContainerWebsite",
     "main": "index.ts",
     "devDependencies": {
-        "@types/node": "^26.6.11"
+        "@types/node": "^26.6.12"
     },
     "dependencies": {
         "@pulumi/digitalocean": "^4.87.0",
